@@ -1,0 +1,688 @@
+{
+  "taskflow": {
+    "1.0.0": {
+      "runAt": "2026-12-17T05:45:21.416Z",
+      "playwright": "1.66.0",
+      "browser": "Chromium",
+      "results": {
+        "TC-001": {
+          "status": "Passed",
+          "durationMs": 966,
+          "file": "tests/taskflow/session.spec.ts"
+        },
+        "TC-002": {
+          "status": "Passed",
+          "durationMs": 718,
+          "file": "tests/taskflow/session.spec.ts"
+        },
+        "TC-003": {
+          "status": "Passed",
+          "durationMs": 719,
+          "file": "tests/taskflow/session.spec.ts"
+        },
+        "TC-004": {
+          "status": "Passed",
+          "durationMs": 776,
+          "file": "tests/taskflow/session.spec.ts"
+        },
+        "TC-005": {
+          "status": "Passed",
+          "durationMs": 1065,
+          "file": "tests/taskflow/session.spec.ts"
+        },
+        "TC-006": {
+          "status": "Passed",
+          "durationMs": 1602,
+          "file": "tests/taskflow/session.spec.ts"
+        },
+        "TC-007": {
+          "status": "Passed",
+          "durationMs": 3009,
+          "file": "tests/taskflow/overview.spec.ts"
+        },
+        "TC-008": {
+          "status": "Failed",
+          "durationMs": 12587,
+          "file": "tests/taskflow/overview.spec.ts",
+          "error": "Error: expect(locator).toHaveText(expected) failed\nLocator:  getByTestId('count-Overdue').getByRole('definition')\nExpected: \"2\"\nReceived: \"5\"\nTimeout:  10000ms",
+          "screenshot": "/evidence/taskflow-1.0.0/TC-008.png"
+        },
+        "TC-009": {
+          "status": "Passed",
+          "durationMs": 2354,
+          "file": "tests/taskflow/overview.spec.ts"
+        },
+        "TC-010": {
+          "status": "Passed",
+          "durationMs": 1774,
+          "file": "tests/taskflow/overview.spec.ts"
+        },
+        "TC-011": {
+          "status": "Passed",
+          "durationMs": 1314,
+          "file": "tests/taskflow/session.spec.ts"
+        },
+        "TC-012": {
+          "status": "Passed",
+          "durationMs": 1834,
+          "file": "tests/taskflow/tasks.spec.ts"
+        },
+        "TC-013": {
+          "status": "Failed",
+          "durationMs": 11952,
+          "file": "tests/taskflow/tasks.spec.ts",
+          "error": "Error: expect(locator).toBeVisible() failed\nLocator: getByRole('dialog', { name: /Add task|Edit task/ }).getByText('Enter a title.')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found",
+          "screenshot": "/evidence/taskflow-1.0.0/TC-013.png"
+        },
+        "TC-014": {
+          "status": "Passed",
+          "durationMs": 1838,
+          "file": "tests/taskflow/tasks.spec.ts"
+        },
+        "TC-015": {
+          "status": "Passed",
+          "durationMs": 2277,
+          "file": "tests/taskflow/tasks.spec.ts"
+        },
+        "TC-016": {
+          "status": "Passed",
+          "durationMs": 1913,
+          "file": "tests/taskflow/tasks.spec.ts"
+        },
+        "TC-017": {
+          "status": "Failed",
+          "durationMs": 12083,
+          "file": "tests/taskflow/tasks.spec.ts",
+          "error": "Error: expect(locator).toBeVisible() failed\nLocator: getByRole('dialog', { name: /Add task|Edit task/ }).getByText('Use 80 characters or fewer.')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found",
+          "screenshot": "/evidence/taskflow-1.0.0/TC-017.png"
+        },
+        "TC-018": {
+          "status": "Passed",
+          "durationMs": 1667,
+          "file": "tests/taskflow/tasks.spec.ts"
+        },
+        "TC-019": {
+          "status": "Passed",
+          "durationMs": 1411,
+          "file": "tests/taskflow/tasks.spec.ts"
+        },
+        "TC-020": {
+          "status": "Passed",
+          "durationMs": 1568,
+          "file": "tests/taskflow/tasks.spec.ts"
+        },
+        "TC-021": {
+          "status": "Passed",
+          "durationMs": 1634,
+          "file": "tests/taskflow/tasks.spec.ts"
+        },
+        "TC-022": {
+          "status": "Passed",
+          "durationMs": 2031,
+          "file": "tests/taskflow/tasks.spec.ts"
+        },
+        "TC-023": {
+          "status": "Passed",
+          "durationMs": 1720,
+          "file": "tests/taskflow/tasks.spec.ts"
+        },
+        "TC-024": {
+          "status": "Failed",
+          "durationMs": 12090,
+          "file": "tests/taskflow/tasks.spec.ts",
+          "error": "Error: expect(locator).toHaveCount(expected) failed\nLocator:  getByTestId('task-row').filter({ hasText: 'Review refund policy wording' })\nExpected: 0\nReceived: 1\nTimeout:  10000ms",
+          "screenshot": "/evidence/taskflow-1.0.0/TC-024.png"
+        },
+        "TC-025": {
+          "status": "Passed",
+          "durationMs": 1695,
+          "file": "tests/taskflow/tasks.spec.ts"
+        },
+        "TC-026": {
+          "status": "Failed",
+          "durationMs": 11590,
+          "file": "tests/taskflow/tasks.spec.ts",
+          "error": "Error: expect(locator).toHaveCount(expected) failed\nLocator:  getByTestId('task-row')\nExpected: 2\nReceived: 0\nTimeout:  10000ms",
+          "screenshot": "/evidence/taskflow-1.0.0/TC-026.png"
+        },
+        "TC-027": {
+          "status": "Passed",
+          "durationMs": 1400,
+          "file": "tests/taskflow/tasks.spec.ts"
+        },
+        "TC-028": {
+          "status": "Passed",
+          "durationMs": 1144,
+          "file": "tests/taskflow/tasks.spec.ts"
+        },
+        "TC-029": {
+          "status": "Failed",
+          "durationMs": 11697,
+          "file": "tests/taskflow/tasks.spec.ts",
+          "error": "Error: expect(locator).toHaveValue(expected) failed\nLocator:  getByLabel('Filter by priority')\nExpected: \"\"\nReceived: \"High\"\nTimeout:  10000ms",
+          "screenshot": "/evidence/taskflow-1.0.0/TC-029.png"
+        },
+        "TC-030": {
+          "status": "Passed",
+          "durationMs": 1677,
+          "file": "tests/taskflow/tasks.spec.ts"
+        },
+        "TC-031": {
+          "status": "Passed",
+          "durationMs": 2039,
+          "file": "tests/taskflow/tasks.spec.ts"
+        },
+        "TC-032": {
+          "status": "Failed",
+          "durationMs": 12438,
+          "file": "tests/taskflow/tasks.spec.ts",
+          "error": "Error: expect(locator).toHaveAttribute(expected) failed\nLocator:  getByRole('dialog', { name: /Add task|Edit task/ }).getByLabel('Title')\nExpected: \"true\"\nReceived: \"\"\nTimeout:  10000ms",
+          "screenshot": "/evidence/taskflow-1.0.0/TC-032.png"
+        },
+        "TC-033": {
+          "status": "Passed",
+          "durationMs": 5502,
+          "file": "tests/taskflow/overview.spec.ts"
+        },
+        "TC-034": {
+          "status": "Passed",
+          "durationMs": 1566,
+          "file": "tests/taskflow/overview.spec.ts"
+        },
+        "TC-035": {
+          "status": "Passed",
+          "durationMs": 2190,
+          "file": "tests/taskflow/tasks.spec.ts"
+        }
+      }
+    },
+    "1.1.0": {
+      "runAt": "2026-12-17T05:45:21.416Z",
+      "playwright": "1.66.0",
+      "browser": "Chromium",
+      "results": {
+        "TC-001": {
+          "status": "Passed",
+          "durationMs": 1554,
+          "file": "tests/taskflow/session.spec.ts"
+        },
+        "TC-002": {
+          "status": "Passed",
+          "durationMs": 1047,
+          "file": "tests/taskflow/session.spec.ts"
+        },
+        "TC-003": {
+          "status": "Passed",
+          "durationMs": 1096,
+          "file": "tests/taskflow/session.spec.ts"
+        },
+        "TC-004": {
+          "status": "Passed",
+          "durationMs": 1084,
+          "file": "tests/taskflow/session.spec.ts"
+        },
+        "TC-005": {
+          "status": "Passed",
+          "durationMs": 973,
+          "file": "tests/taskflow/session.spec.ts"
+        },
+        "TC-006": {
+          "status": "Passed",
+          "durationMs": 2034,
+          "file": "tests/taskflow/session.spec.ts"
+        },
+        "TC-007": {
+          "status": "Passed",
+          "durationMs": 2049,
+          "file": "tests/taskflow/overview.spec.ts"
+        },
+        "TC-008": {
+          "status": "Passed",
+          "durationMs": 2045,
+          "file": "tests/taskflow/overview.spec.ts"
+        },
+        "TC-009": {
+          "status": "Passed",
+          "durationMs": 2270,
+          "file": "tests/taskflow/overview.spec.ts"
+        },
+        "TC-010": {
+          "status": "Passed",
+          "durationMs": 1913,
+          "file": "tests/taskflow/overview.spec.ts"
+        },
+        "TC-011": {
+          "status": "Passed",
+          "durationMs": 1581,
+          "file": "tests/taskflow/session.spec.ts"
+        },
+        "TC-012": {
+          "status": "Passed",
+          "durationMs": 2284,
+          "file": "tests/taskflow/tasks.spec.ts"
+        },
+        "TC-013": {
+          "status": "Passed",
+          "durationMs": 2530,
+          "file": "tests/taskflow/tasks.spec.ts"
+        },
+        "TC-014": {
+          "status": "Passed",
+          "durationMs": 2857,
+          "file": "tests/taskflow/tasks.spec.ts"
+        },
+        "TC-015": {
+          "status": "Passed",
+          "durationMs": 2742,
+          "file": "tests/taskflow/tasks.spec.ts"
+        },
+        "TC-016": {
+          "status": "Passed",
+          "durationMs": 2436,
+          "file": "tests/taskflow/tasks.spec.ts"
+        },
+        "TC-017": {
+          "status": "Passed",
+          "durationMs": 2833,
+          "file": "tests/taskflow/tasks.spec.ts"
+        },
+        "TC-018": {
+          "status": "Passed",
+          "durationMs": 2417,
+          "file": "tests/taskflow/tasks.spec.ts"
+        },
+        "TC-019": {
+          "status": "Passed",
+          "durationMs": 2298,
+          "file": "tests/taskflow/tasks.spec.ts"
+        },
+        "TC-020": {
+          "status": "Passed",
+          "durationMs": 2270,
+          "file": "tests/taskflow/tasks.spec.ts"
+        },
+        "TC-021": {
+          "status": "Passed",
+          "durationMs": 2425,
+          "file": "tests/taskflow/tasks.spec.ts"
+        },
+        "TC-022": {
+          "status": "Passed",
+          "durationMs": 2431,
+          "file": "tests/taskflow/tasks.spec.ts"
+        },
+        "TC-023": {
+          "status": "Passed",
+          "durationMs": 2275,
+          "file": "tests/taskflow/tasks.spec.ts"
+        },
+        "TC-024": {
+          "status": "Passed",
+          "durationMs": 2357,
+          "file": "tests/taskflow/tasks.spec.ts"
+        },
+        "TC-025": {
+          "status": "Passed",
+          "durationMs": 2074,
+          "file": "tests/taskflow/tasks.spec.ts"
+        },
+        "TC-026": {
+          "status": "Passed",
+          "durationMs": 2090,
+          "file": "tests/taskflow/tasks.spec.ts"
+        },
+        "TC-027": {
+          "status": "Passed",
+          "durationMs": 1885,
+          "file": "tests/taskflow/tasks.spec.ts"
+        },
+        "TC-028": {
+          "status": "Passed",
+          "durationMs": 2162,
+          "file": "tests/taskflow/tasks.spec.ts"
+        },
+        "TC-029": {
+          "status": "Passed",
+          "durationMs": 2265,
+          "file": "tests/taskflow/tasks.spec.ts"
+        },
+        "TC-030": {
+          "status": "Passed",
+          "durationMs": 1830,
+          "file": "tests/taskflow/tasks.spec.ts"
+        },
+        "TC-031": {
+          "status": "Passed",
+          "durationMs": 2097,
+          "file": "tests/taskflow/tasks.spec.ts"
+        },
+        "TC-032": {
+          "status": "Passed",
+          "durationMs": 2188,
+          "file": "tests/taskflow/tasks.spec.ts"
+        },
+        "TC-033": {
+          "status": "Passed",
+          "durationMs": 7315,
+          "file": "tests/taskflow/overview.spec.ts"
+        },
+        "TC-034": {
+          "status": "Passed",
+          "durationMs": 2093,
+          "file": "tests/taskflow/overview.spec.ts"
+        },
+        "TC-035": {
+          "status": "Passed",
+          "durationMs": 3214,
+          "file": "tests/taskflow/tasks.spec.ts"
+        }
+      }
+    }
+  },
+  "site": {
+    "desktop": {
+      "runAt": "2026-12-17T06:48:49.834Z",
+      "playwright": "1.66.0",
+      "browser": "Chromium",
+      "tests": [
+        {
+          "title": "the theme can be switched both ways and survives a refresh and navigation",
+          "status": "Passed",
+          "durationMs": 5574
+        },
+        {
+          "title": "the theme follows a change of the system setting until one is chosen",
+          "status": "Passed",
+          "durationMs": 4186
+        },
+        {
+          "title": "the language can be switched both ways and survives a refresh and navigation",
+          "status": "Passed",
+          "durationMs": 5664
+        },
+        {
+          "title": "switching the language keeps the project page",
+          "status": "Passed",
+          "durationMs": 1838
+        },
+        {
+          "title": "switching the language keeps filters and search text",
+          "status": "Passed",
+          "durationMs": 2765
+        },
+        {
+          "title": "messages of the data checker and the demo are translated",
+          "status": "Passed",
+          "durationMs": 4210
+        },
+        {
+          "title": "a saved language is shown without a flash of English",
+          "status": "Passed",
+          "durationMs": 1464
+        },
+        {
+          "title": "every page is translated, without errors or overflow",
+          "status": "Passed",
+          "durationMs": 70619
+        },
+        {
+          "title": "no automated accessibility violations in Indonesian",
+          "status": "Passed",
+          "durationMs": 27808
+        },
+        {
+          "title": "all internal links and downloads exist",
+          "status": "Passed",
+          "durationMs": 3474
+        },
+        {
+          "title": "links to a section on a page have a target",
+          "status": "Passed",
+          "durationMs": 4990
+        },
+        {
+          "title": "every page has one heading, a title, a description and no errors or overflow",
+          "status": "Passed",
+          "durationMs": 59220
+        },
+        {
+          "title": "no automated accessibility violations in the light theme",
+          "status": "Passed",
+          "durationMs": 81214
+        },
+        {
+          "title": "no automated accessibility violations in the dark theme",
+          "status": "Passed",
+          "durationMs": 91758
+        },
+        {
+          "title": "the navigation opens every page and marks it",
+          "status": "Passed",
+          "durationMs": 9780
+        },
+        {
+          "title": "the theme follows the system until the visitor chooses one",
+          "status": "Passed",
+          "durationMs": 4464
+        },
+        {
+          "title": "the saved theme is applied before the page is drawn",
+          "status": "Passed",
+          "durationMs": 3087
+        },
+        {
+          "title": "choosing a role filters the evidence list",
+          "status": "Passed",
+          "durationMs": 5377
+        },
+        {
+          "title": "projects can be searched and filtered",
+          "status": "Passed",
+          "durationMs": 4037
+        },
+        {
+          "title": "documents can be searched and downloaded",
+          "status": "Passed",
+          "durationMs": 3773
+        },
+        {
+          "title": "certificates without a file do not offer a download",
+          "status": "Passed",
+          "durationMs": 2874
+        },
+        {
+          "title": "the CV and workbook download as valid files",
+          "status": "Passed",
+          "durationMs": 5294
+        },
+        {
+          "title": "contact links have the correct destinations",
+          "status": "Passed",
+          "durationMs": 2978
+        },
+        {
+          "title": "the data checker cleans, filters and sorts records",
+          "status": "Passed",
+          "durationMs": 3508
+        },
+        {
+          "title": "the data entry form rejects a duplicate and accepts a valid record",
+          "status": "Passed",
+          "durationMs": 4491
+        },
+        {
+          "title": "test cases can be filtered by build and status",
+          "status": "Passed",
+          "durationMs": 3422
+        },
+        {
+          "title": "the introduction can be read in Indonesian",
+          "status": "Passed",
+          "durationMs": 2713
+        },
+        {
+          "title": "the keyboard can skip to the content and follow a link",
+          "status": "Passed",
+          "durationMs": 3764
+        },
+        {
+          "title": "an unknown address shows the not-found page",
+          "status": "Passed",
+          "durationMs": 4010
+        }
+      ]
+    },
+    "mobile": {
+      "runAt": "2026-12-17T06:48:49.834Z",
+      "playwright": "1.66.0",
+      "browser": "Chromium",
+      "tests": [
+        {
+          "title": "the theme can be switched both ways and survives a refresh and navigation",
+          "status": "Passed",
+          "durationMs": 10390
+        },
+        {
+          "title": "the theme follows a change of the system setting until one is chosen",
+          "status": "Passed",
+          "durationMs": 7895
+        },
+        {
+          "title": "the language can be switched both ways and survives a refresh and navigation",
+          "status": "Passed",
+          "durationMs": 4480
+        },
+        {
+          "title": "switching the language keeps the project page",
+          "status": "Passed",
+          "durationMs": 1909
+        },
+        {
+          "title": "switching the language keeps filters and search text",
+          "status": "Passed",
+          "durationMs": 2764
+        },
+        {
+          "title": "messages of the data checker and the demo are translated",
+          "status": "Passed",
+          "durationMs": 5296
+        },
+        {
+          "title": "a saved language is shown without a flash of English",
+          "status": "Passed",
+          "durationMs": 2047
+        },
+        {
+          "title": "every page is translated, without errors or overflow",
+          "status": "Passed",
+          "durationMs": 52849
+        },
+        {
+          "title": "no automated accessibility violations in Indonesian",
+          "status": "Passed",
+          "durationMs": 25569
+        },
+        {
+          "title": "all internal links and downloads exist",
+          "status": "Passed",
+          "durationMs": 6615
+        },
+        {
+          "title": "links to a section on a page have a target",
+          "status": "Passed",
+          "durationMs": 2940
+        },
+        {
+          "title": "every page has one heading, a title, a description and no errors or overflow",
+          "status": "Passed",
+          "durationMs": 42663
+        },
+        {
+          "title": "no automated accessibility violations in the light theme",
+          "status": "Passed",
+          "durationMs": 53327
+        },
+        {
+          "title": "no automated accessibility violations in the dark theme",
+          "status": "Passed",
+          "durationMs": 55092
+        },
+        {
+          "title": "the navigation opens every page and marks it",
+          "status": "Passed",
+          "durationMs": 14134
+        },
+        {
+          "title": "the theme follows the system until the visitor chooses one",
+          "status": "Passed",
+          "durationMs": 2201
+        },
+        {
+          "title": "the saved theme is applied before the page is drawn",
+          "status": "Passed",
+          "durationMs": 1164
+        },
+        {
+          "title": "choosing a role filters the evidence list",
+          "status": "Passed",
+          "durationMs": 1920
+        },
+        {
+          "title": "projects can be searched and filtered",
+          "status": "Passed",
+          "durationMs": 2401
+        },
+        {
+          "title": "documents can be searched and downloaded",
+          "status": "Passed",
+          "durationMs": 2601
+        },
+        {
+          "title": "certificates without a file do not offer a download",
+          "status": "Passed",
+          "durationMs": 1160
+        },
+        {
+          "title": "the CV and workbook download as valid files",
+          "status": "Passed",
+          "durationMs": 3673
+        },
+        {
+          "title": "contact links have the correct destinations",
+          "status": "Passed",
+          "durationMs": 1138
+        },
+        {
+          "title": "the data checker cleans, filters and sorts records",
+          "status": "Passed",
+          "durationMs": 2727
+        },
+        {
+          "title": "the data entry form rejects a duplicate and accepts a valid record",
+          "status": "Passed",
+          "durationMs": 4003
+        },
+        {
+          "title": "test cases can be filtered by build and status",
+          "status": "Passed",
+          "durationMs": 2667
+        },
+        {
+          "title": "the introduction can be read in Indonesian",
+          "status": "Passed",
+          "durationMs": 1667
+        },
+        {
+          "title": "the keyboard can skip to the content and follow a link",
+          "status": "Passed",
+          "durationMs": 2441
+        },
+        {
+          "title": "an unknown address shows the not-found page",
+          "status": "Passed",
+          "durationMs": 1983
+        }
+      ]
+    }
+  }
+}

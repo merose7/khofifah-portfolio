@@ -1,0 +1,44 @@
+{
+  "name": "khofifah-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node scripts/fix-export.mjs",
+    "start": "node scripts/serve.mjs",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run test:taskflow && npm run test:site",
+    "test:taskflow": "playwright test --project=taskflow-1.1.0",
+    "test:taskflow:defects": "playwright test --project=taskflow-1.0.0",
+    "test:site": "playwright test --project=site-desktop --project=site-mobile",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "results": "node scripts/collect-results.mjs && node scripts/build-qa-report.mjs",
+    "assets": "node scripts/build-workbook.mjs && node scripts/build-screens.mjs && npm run build && node scripts/build-pdfs.mjs && npm run build"
+  },
+  "overrides": { "uuid": "^11.1.1" },
+  "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-mono": "^5.3.1",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "lucide-react": "^1.93.0",
+    "next": "^16.5.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.2",
+    "exceljs": "^4.4.0",
+    "typescript": "^6.0.3"
+  }
+}
