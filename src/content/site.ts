@@ -12,7 +12,8 @@ export const site = {
   description:
     "Portfolio of Khofifah Dharmasari: technical documentation, manual QA, Playwright automation practice, and data and records samples you can open and check.",
   location: "South Jakarta, Indonesia",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/$/, "") || null,
+  /** Public address of the live site. NEXT_PUBLIC_SITE_URL overrides it, for example for another domain. */
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://khofifah-portfolio.vercel.app").replace(/\/$/, "") || null,
   email: "khofifahdharmasari7@gmail.com",
   linkedin: "https://www.linkedin.com/in/khofifah-dharmasari/",
   /** GitHub profile, shown as an icon in the header and on the contact page. `null` hides it. */

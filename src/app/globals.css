@@ -414,6 +414,7 @@ details > div { padding: 0.2rem 1rem 1rem; display: grid; gap: 0.9rem; grid-temp
   .cv .job ul { gap: 0; max-width: none; }
   .cv.paper > * + * { margin-top: 0.45em; }
   .cv.paper > p { max-width: none; font-size: 9.5pt; }
+  .cv .doc-head p { max-width: none; font-size: 9pt; }
   .cv .job { font-size: 9.5pt; line-height: 1.38; }
   .nowrap, thead th, .badge { white-space: normal; }
   .card { box-shadow: none; }
