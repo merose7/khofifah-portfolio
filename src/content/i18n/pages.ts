@@ -331,4 +331,5 @@ export const pages: Record<string, string> = {
   "Language Proficiency": "Kemampuan Bahasa",
   "Verify": "Verifikasi",
   "{0} more": "{0} lainnya",
+  "South Jakarta, Indonesia": "Jakarta Selatan, Indonesia",
 };
