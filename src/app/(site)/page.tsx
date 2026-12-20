@@ -28,7 +28,7 @@ function Body({ t }: { t: Translate }) {
         <p className="role">{t(site.headline)}</p>
         <p className="intro">{t(site.intro)}</p>
         <div className="row">
-          <Link className="btn primary" href="/projects">{t("View projects")}</Link>
+          <Link className="btn primary" href="/portfolio#projects">{t("View projects")}</Link>
           {fileExists(site.cv) && <a className="btn" href={site.cv} hrefLang="en" download><Icon name="download" />{t("Download CV")}</a>}
           <Link className="btn" href="/contact"><Icon name="contact" />{t("Contact me")}</Link>
         </div>

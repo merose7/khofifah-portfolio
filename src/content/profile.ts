@@ -129,14 +129,33 @@ export const claims: Claim[] = [
 ];
 
 /**
- * Certificates and records. To publish a file: place a copy without ID numbers or
- * private data in public/files/, then set `file`. The status changes by itself.
+ * Certificates and records. Add only what is on the certificate itself.
+ * - `file`: a copy without ID numbers or private data, placed in public/files/.
+ * - `url`: an online copy of the certificate (for example a shared Google Drive file
+ *   that anyone with the link can view). Used when there is no `file`.
+ * - `verifyUrl`: the issuer's own verification page, if there is one.
+ * - `year`: the year printed on the certificate.
+ * - `summary`: one sentence on what the certificate covers, taken from the certificate.
+ * "View certificate" appears once `file` or `url` is set, "Verify" once `verifyUrl` is set.
  */
-export type Credential = { title: string; issuer: string; category: "Education" | "Certifications" | "Training" | "English proficiency"; file: string | null; note?: string };
+export type CertificateArea = "IT & Technical Skills" | "Software Development" | "Professional Development" | "Language Proficiency";
+export type Credential = {
+  title: string;
+  issuer: string;
+  category: "Education" | "Certifications" | "Training" | "English proficiency";
+  /** Grouping on the Resume page. The degree has none, because it is shown under Education. */
+  area?: CertificateArea;
+  file: string | null;
+  url?: string;
+  verifyUrl?: string;
+  year?: string;
+  summary?: string;
+  note?: string;
+};
 export const credentials: Credential[] = [
-  { title: "Bachelor's Degree in Information Technology", issuer: "Telkom University", category: "Education", file: null, note: "Graduated in 2025." },
-  { title: "Google IT Support Professional Certificate", issuer: "Google", category: "Certifications", file: null },
-  { title: "Full-Stack Development, Independent Study", issuer: "Gamelab Indonesia", category: "Training", file: null },
-  { title: "Soft Skills Certificate", issuer: "Telkom University", category: "Training", file: null },
-  { title: "English Proficiency Test (EPrT)", issuer: "Telkom University Language Center", category: "English proficiency", file: null },
+  { title: "Bachelor's Degree in Information Technology", issuer: "Telkom University", category: "Education", file: null, note: "Graduated in 2025.", url: "https://drive.google.com/file/d/1JydV1js4zvZed0NSfvCi26N_rmuGIY7H/view?usp=drive_link" },
+  { title: "Google IT Support Professional Certificate", issuer: "Google", category: "Certifications", area: "IT & Technical Skills", file: null, url: "https://drive.google.com/drive/folders/1aw2UWd_XTr-csOQAOIizI_EE1EwROk7y?usp=drive_link"},
+  { title: "Full-Stack Development, Independent Study", issuer: "Gamelab Indonesia", category: "Training", area: "Software Development", file: null, url: "https://drive.google.com/file/d/1Ua22YlDkB7p7FRb1CX_Ks5OnZVhCm45x/view?usp=drive_link" },
+  { title: "Soft Skills Certificate", issuer: "Telkom University", category: "Training", area: "Professional Development", file: null, url: "https://drive.google.com/drive/folders/1zX0dcwP_o9VPKMCmb4kcaAIDPXifYBUf?usp=sharing" },
+  { title: "English Proficiency Test (EPrT)", issuer: "Telkom University Language Center", category: "English proficiency", area: "Language Proficiency", file: null, url: "https://drive.google.com/file/d/1sXK4juAHAt7RkRA5TeZjU_ryZEV_2J48/view?usp=drive_link" },
 ];
