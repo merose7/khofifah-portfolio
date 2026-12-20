@@ -168,6 +168,8 @@ test("the Resume page offers the CV download", async ({ page }) => {
   await expect(certs.locator("h3")).toHaveText(["Google IT Support Professional Certificate", "Full-Stack Development, Independent Study", "Soft Skills Certificate", "English Proficiency Test (EPrT)"]);
   // Each card offers its file or online copy, or says plainly that none was added. No button leads nowhere.
   await checkCertificates(certs, credentials.filter((c) => c.area));
+  // The degree certificate sits under Education, so it is not listed twice.
+  await checkCertificates(page.locator("#education").getByRole("article"), credentials.filter((c) => c.category === "Education"));
   await expect(page.locator("#certifications").getByText("View all certifications")).toHaveCount(0);
 });
 

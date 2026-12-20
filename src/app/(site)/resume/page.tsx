@@ -31,6 +31,7 @@ function Downloads({ t }: { t: Translate }) {
 function Body({ t }: { t: Translate }) {
   // The degree is shown under Education, so this section lists certificates and training only.
   const certificates = areas.flatMap((a) => credentials.filter((c) => c.area === a));
+  const diplomas = credentials.filter((c) => c.category === "Education");
   const featured = certificates.slice(0, FEATURED);
   const rest = certificates.slice(FEATURED);
   return (
@@ -48,6 +49,7 @@ function Body({ t }: { t: Translate }) {
 
       <Section id="education" title={t("Education")}>
         <dl className="kv"><dt>{t("Degree")}</dt><dd>{t(education.degree)}</dd><dt>{t("University")}</dt><dd>{t(education.school)}</dd><dt>{t("Completed")}</dt><dd>{t(education.year)}</dd><dt>{t("Languages")}</dt><dd>{languages.map(t).join(", ")}</dd></dl>
+        {diplomas.length > 0 && <div className="grid two">{diplomas.map((c) => <CertificateCard key={c.title} c={c} t={t} />)}</div>}
       </Section>
 
       <Section id="skills" title={t("Skills and tools")} intro={t("Labels describe where a skill was used. There are no percentages, because they would not mean anything.")}>
