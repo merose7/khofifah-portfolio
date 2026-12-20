@@ -24,7 +24,7 @@ function Body({ t }: { t: Translate }) {
     <div className="wrap">
       <PageHead title={t("Data & Administration")}><p>{t("Samples for data entry, checking and record keeping. All people and records are fictional.")}</p></PageHead>
       <Section id="checker" title={t("Data checker")} intro={t("A list of training registrations with typical entry errors. Highlighted cells break a rule. Switch to the cleaned version to see what could be corrected safely.")}><DataChecker /></Section>
-      <Section title={t("Correction log")} intro={t("Only entries with one possible meaning were corrected. Missing values, unclear dates and possible duplicates are left for a person to decide.")}>
+      <Section id="correction-log" title={t("Correction log")} intro={t("Only entries with one possible meaning were corrected. Missing values, unclear dates and possible duplicates are left for a person to decide.")}>
         <DataTable head={["Record", "Field", "Before", "After", "Rule"].map(t)} rows={changes.map((c) => [c.recordId, t(c.field), `“${c.from}”`, `“${c.to}”`, t(c.rule)])} />
         <p><Link href="/projects/registration-data-cleanup">{t("Read the case study")}</Link></p>
       </Section>

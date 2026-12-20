@@ -1,18 +1,26 @@
 import { readFile } from "node:fs/promises";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
+import { credentials } from "../../src/content/profile";
 
+/** Pages in the header menu. */
 const pages: [path: string, navLabel: string, heading: string][] = [
   ["/", "Home", "Khofifah Dharmasari"],
-  ["/projects", "Projects", "Projects"],
-  ["/skills", "Skills", "Skills"],
-  ["/technical-writing", "Technical Writing", "Technical Writing"],
-  ["/qa-testing", "QA & Testing", "QA & Testing"],
-  ["/ai-assisted-qa", "AI-Assisted QA", "AI-Assisted QA"],
-  ["/data-administration", "Data & Administration", "Data & Administration"],
-  ["/documents", "Documents & Certifications", "Documents & Certifications"],
-  ["/about", "About Me", "About me"],
+  ["/portfolio", "Portfolio", "Portfolio"],
+  ["/resume", "Resume", "Resume"],
+  ["/giving-back", "Giving Back", "Giving Back"],
   ["/contact", "Contact", "Contact"],
+];
+
+/** Detail pages that are reached from the Portfolio page. */
+const portfolioPages: [path: string, heading: string][] = [
+  ["/projects", "Projects"],
+  ["/skills", "Skills"],
+  ["/technical-writing", "Technical Writing"],
+  ["/qa-testing", "QA & Testing"],
+  ["/ai-assisted-qa", "AI-Assisted QA"],
+  ["/data-administration", "Data & Administration"],
+  ["/documents", "Documents & Certifications"],
 ];
 
 /** Opens the menu on small screens and returns the visible navigation. */
@@ -23,6 +31,23 @@ async function openNav(page: Page) {
     return page.getByRole("navigation", { name: "Mobile" });
   }
   return page.getByRole("navigation", { name: "Main" });
+}
+
+/** Checks that every certificate card matches src/content/profile.ts. */
+async function checkCertificates(cards: Locator, list: typeof credentials) {
+  await expect(cards).toHaveCount(list.length);
+  for (const c of list) {
+    const card = cards.filter({ has: cards.page().getByRole("heading", { name: c.title, exact: true }) });
+    const view = card.getByRole("link", { name: /^View certificate/ });
+    if (c.file || c.url) {
+      await expect(view).toHaveAttribute("href", c.file ?? c.url!);
+      await expect(view).toHaveAttribute("target", "_blank");
+      await expect(view).toHaveAttribute("rel", "noopener noreferrer");
+    } else {
+      await expect(view).toHaveCount(0);
+      await expect(card).toContainText("Certificate not added yet");
+    }
+  }
 }
 
 /** Finds every internal page by following links from the home page. */
@@ -91,7 +116,7 @@ for (const colorScheme of ["light", "dark"] as const) {
     test.setTimeout(180_000);
     await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
     const found: string[] = [];
-    for (const path of [...pages.map(([p]) => p), "/projects/taskflow-playwright", "/projects/portfolio-website", "/technical-writing/user-manual", "/technical-writing/uml-diagrams", "/technical-writing/api-reference", "/qa-testing/bug-reports", "/demo/taskflow", "/no-such-page"]) {
+    for (const path of [...pages.map(([p]) => p), ...portfolioPages.map(([p]) => p), "/about", "/certifications", "/projects/taskflow-playwright", "/projects/portfolio-website", "/technical-writing/user-manual", "/technical-writing/uml-diagrams", "/technical-writing/api-reference", "/qa-testing/bug-reports", "/demo/taskflow", "/no-such-page"]) {
       await page.goto(path, { waitUntil: "networkidle" });
       const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"]).analyze();
       found.push(...violations.map((v) => `${path}: ${v.id} at ${v.nodes[0].target}`));
@@ -110,6 +135,98 @@ test("the navigation opens every page and marks it", async ({ page }) => {
     const close = page.getByRole("button", { name: "Close menu" });
     if (await close.isVisible()) await close.click();
   }
+});
+
+test("the header keeps its order, has no CV button and opens profiles in a new tab", async ({ page }) => {
+  await page.goto("/");
+  const nav = await openNav(page);
+  await expect(nav.getByRole("link")).toHaveText(["Home", "Portfolio", "Resume", "Giving Back", "Contact"]);
+  await expect(page.getByRole("banner").getByRole("link", { name: /Download/ })).toHaveCount(0);
+  await expect(page.getByRole("dialog").getByRole("link", { name: /Download/ })).toHaveCount(0);
+  const linkedin = page.getByRole("link", { name: /^LinkedIn/ }).filter({ visible: true });
+  await expect(linkedin).toHaveAttribute("href", "https://www.linkedin.com/in/khofifah-dharmasari/");
+  await expect(linkedin).toHaveAttribute("target", "_blank");
+  await expect(linkedin).toHaveAttribute("rel", "noopener noreferrer");
+  const github = page.getByRole("link", { name: /^GitHub/ }).filter({ visible: true });
+  await expect(github).toHaveAttribute("href", "https://github.com/merose7");
+  await expect(github).toHaveAttribute("target", "_blank");
+  await expect(github).toHaveAttribute("rel", "noopener noreferrer");
+  const order = await page.locator(".topbar-nav a, dialog[open] a").filter({ visible: true }).evaluateAll((a) => a.map((e) => e.getAttribute("title") ?? e.textContent));
+  expect(order).toEqual(["Home", "Portfolio", "Resume", "Giving Back", "Contact", "GitHub", "LinkedIn"]);
+});
+
+test("the Resume page offers the CV download", async ({ page }) => {
+  await page.goto("/resume");
+  const [cv] = await Promise.all([page.waitForEvent("download"), page.getByRole("link", { name: "Download CV (English, PDF)" }).first().click()]);
+  expect(cv.suggestedFilename()).toBe("khofifah-dharmasari-cv.pdf");
+  expect((await readFile(await cv.path())).subarray(0, 5).toString()).toBe("%PDF-");
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText(["Professional summary", "Work experience", "Education", "Skills and tools", "Certifications and training"]);
+  // The download button is offered at the top and at the bottom of the page.
+  await expect(page.getByRole("link", { name: "Download CV (English, PDF)" })).toHaveCount(2);
+  const certs = page.locator("#certifications").getByRole("article");
+  await expect(certs).toHaveCount(4);
+  await expect(certs.locator("h3")).toHaveText(["Google IT Support Professional Certificate", "Full-Stack Development, Independent Study", "Soft Skills Certificate", "English Proficiency Test (EPrT)"]);
+  // Each card offers its file or online copy, or says plainly that none was added. No button leads nowhere.
+  await checkCertificates(certs, credentials.filter((c) => c.area));
+  await expect(page.locator("#certifications").getByText("View all certifications")).toHaveCount(0);
+});
+
+test("the Certifications page lists every credential and is reached from the Portfolio page", async ({ page }) => {
+  await page.goto("/portfolio");
+  await page.getByRole("link", { name: "View all certifications" }).click();
+  await expect(page).toHaveURL("/certifications");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Certifications");
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText(["Certifications", "Training", "English proficiency", "Education"]);
+  await expect(page.getByRole("heading", { level: 3 })).toHaveCount(5);
+  await checkCertificates(page.getByRole("article"), credentials);
+  await expect((await openNav(page)).getByRole("link", { name: "Resume", exact: true })).toHaveAttribute("aria-current", "true");
+});
+
+test("the Giving Back page makes no claims while nothing is listed", async ({ page }) => {
+  await page.goto("/giving-back");
+  await expect(page.getByRole("heading", { name: "No activities added yet" })).toBeVisible();
+});
+
+test("the Portfolio page shows every category and leads to every detail page", async ({ page }) => {
+  await page.goto("/portfolio");
+  const sections = ["Technical Writing & Documentation", "QA & Software Testing", "Data & Administration", "Business Analysis & System Analysis", "Projects & Case Studies", "Skills, Tools & Certifications"];
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText(sections);
+  const jump = page.getByRole("navigation", { name: "Portfolio categories" });
+  await expect(jump.getByRole("link")).toHaveCount(sections.length);
+  await jump.getByRole("link", { name: /Business Analysis/ }).click();
+  await expect(page).toHaveURL("/portfolio#business-analysis");
+  await expect(page.getByRole("heading", { name: "Business Analysis & System Analysis" })).toBeInViewport();
+  for (const [path, heading] of portfolioPages) {
+    // The Portfolio page lists every project itself. The separate project list is linked from the home page.
+    await page.goto(path === "/projects" ? "/" : "/portfolio");
+    await page.locator("main").locator(`a[href="${path}"]`).first().click();
+    await expect(page).toHaveURL(path);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(heading);
+    await expect((await openNav(page)).getByRole("link", { name: "Portfolio", exact: true })).toHaveAttribute("aria-current", "true");
+    const close = page.getByRole("button", { name: "Close menu" });
+    if (await close.isVisible()) await close.click();
+  }
+});
+
+test("View projects leads to the project list on the Portfolio page", async ({ page }) => {
+  for (const start of ["/", "/no-such-page"]) {
+    await page.goto(start);
+    await page.locator("main").getByRole("link", { name: "View projects" }).click();
+    await expect(page).toHaveURL("/portfolio#projects");
+    await expect(page.getByRole("heading", { name: "Projects & Case Studies", level: 2 })).toBeInViewport();
+  }
+});
+
+test("the Portfolio page filters projects and opens documents", async ({ page }) => {
+  await page.goto("/portfolio");
+  const projects = page.locator("#projects").getByRole("article");
+  await expect(projects).toHaveCount(8);
+  await page.getByRole("button", { name: "QA Automation" }).click();
+  await expect(projects).toHaveCount(2);
+  const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("link", { name: "PDF of TaskFlow data dictionary" }).click()]);
+  expect((await readFile(await download.path())).subarray(0, 5).toString()).toBe("%PDF-");
+  await page.getByRole("link", { name: /^View document\s?: TaskFlow data dictionary$/ }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("TaskFlow data dictionary");
 });
 
 test("the theme follows the system until the visitor chooses one", async ({ page }) => {
@@ -177,12 +294,16 @@ test("documents can be searched and downloaded", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "No documents found" })).toBeVisible();
 });
 
-test("certificates without a file do not offer a download", async ({ page }) => {
+test("certificates in the document library open their copy or say that none was added", async ({ page }) => {
   await page.goto("/documents");
-  await page.getByLabel("Category").selectOption("Certifications");
-  const item = page.getByRole("listitem").filter({ hasText: "Google IT Support" });
-  await expect(item).toContainText("Certificate not added yet");
-  await expect(item.getByRole("link")).toHaveCount(0);
+  for (const c of credentials) {
+    const item = page.getByRole("listitem").filter({ hasText: c.title });
+    if (c.file || c.url) await expect(item.getByRole("link", { name: /^(Download|View certificate)/ })).toHaveCount(1);
+    else {
+      await expect(item).toContainText("Certificate not added yet");
+      await expect(item.getByRole("link")).toHaveCount(0);
+    }
+  }
 });
 
 test("the CV and workbook download as valid files", async ({ page }) => {

@@ -5,7 +5,9 @@ import { m } from "@/lib/i18n";
 import { useT } from "@/lib/language";
 import { ProjectCard } from "./ProjectCard";
 
-export function ProjectBrowser({ projects, categories }: { projects: CardData[]; categories: readonly string[] }) {
+/** `level` is the heading level of the cards: 2 on the Projects page, 3 inside a section of the Portfolio page. */
+export function ProjectBrowser({ projects, categories, level = 2 }: { projects: CardData[]; categories: readonly string[]; level?: 2 | 3 }) {
+  const Empty = level === 2 ? "h2" : "h3";
   const t = useT();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
@@ -26,9 +28,9 @@ export function ProjectBrowser({ projects, categories }: { projects: CardData[];
       </div>
       <p role="status" className="muted">{t(m`Showing ${shown.length} of ${projects.length} projects`)}</p>
       {shown.length ? (
-        <div className="grid two">{shown.map((p) => <ProjectCard key={p.slug} p={p} level={2} />)}</div>
+        <div className="grid two">{shown.map((p) => <ProjectCard key={p.slug} p={p} level={level} />)}</div>
       ) : (
-        <div className="empty"><h2 style={{ fontSize: "1.15rem" }}>{t("No projects found")}</h2><p>{t("Try a different word or choose another category.")}</p><button type="button" className="btn" onClick={reset}>{t("Show all projects")}</button></div>
+        <div className="empty"><Empty style={{ fontSize: "1.15rem" }}>{t("No projects found")}</Empty><p>{t("Try a different word or choose another category.")}</p><button type="button" className="btn" onClick={reset}>{t("Show all projects")}</button></div>
       )}
     </section>
   );

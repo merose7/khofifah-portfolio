@@ -43,8 +43,8 @@ test("the theme can be switched both ways and survives a refresh and navigation"
   expect(await background(page)).toBe(DARK);
   await page.reload();
   expect(await background(page)).toBe(DARK);
-  await follow(page, "Projects");
-  await expect(page).toHaveURL("/projects");
+  await follow(page, "Portfolio");
+  await expect(page).toHaveURL("/portfolio");
   expect(await background(page)).toBe(DARK);
   await expect(themeButton(page)).toHaveAccessibleName("Switch to light theme");
 
@@ -210,7 +210,7 @@ test("no automated accessibility violations in Indonesian", async ({ page }) => 
   await page.addInitScript(() => localStorage.setItem("language", "id"));
   await page.emulateMedia({ reducedMotion: "reduce" });
   const found: string[] = [];
-  for (const path of ["/", "/projects", "/qa-testing", "/data-administration", "/about", "/technical-writing/uml-diagrams", "/demo/taskflow"]) {
+  for (const path of ["/", "/portfolio", "/resume", "/giving-back", "/projects", "/qa-testing", "/data-administration", "/about", "/technical-writing/uml-diagrams", "/demo/taskflow"]) {
     await page.goto(path, { waitUntil: "networkidle" });
     const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"]).analyze();
     found.push(...violations.map((v) => `${path}: ${v.id} at ${v.nodes[0].target}`));

@@ -15,7 +15,7 @@ const file = (path: string | null) => (path && fileExists(path) ? path : undefin
 function Body({ t }: { t: Translate }) {
   const items: LibraryItem[] = [
     ...(file(site.cv) ? [{ title: "Curriculum vitae", detail: "PDF, created from the facts on this site.", category: "CV and resume", file: file(site.cv) }] : []),
-    ...credentials.map((c) => ({ title: c.title, detail: c.note ? m`${c.issuer}. ${c.note}` : m`${c.issuer}.`, category: c.category, file: file(c.file) })),
+    ...credentials.map((c) => ({ title: c.title, detail: c.note ? m`${c.issuer}. ${c.note}` : m`${c.issuer}.`, category: c.category, file: file(c.file), url: c.url })),
     ...allDocs.filter((d) => file(docPdf(d))).map((d) => ({ title: d.title, detail: m`${d.kind}, ${d.docNo}.`, category: "Work samples", href: docHref(d), file: docPdf(d) })),
   ];
   return (

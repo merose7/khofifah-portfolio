@@ -5,7 +5,7 @@ import { m } from "@/lib/i18n";
 import { useT } from "@/lib/language";
 import { Icon } from "./Icon";
 
-export type LibraryItem = { title: string; detail: string; category: string; href?: string; file?: string; /** English text of a translated item, so both languages can be searched. */ search?: string };
+export type LibraryItem = { title: string; detail: string; category: string; href?: string; file?: string; /** Online copy outside this site, opened in a new tab. */ url?: string; /** English text of a translated item, so both languages can be searched. */ search?: string };
 
 export function LibraryBrowser({ items }: { items: LibraryItem[] }) {
   const t = useT();
@@ -40,6 +40,8 @@ export function LibraryBrowser({ items }: { items: LibraryItem[] }) {
               </div>
               {i.file ? (
                 <a className="btn sm" href={i.file} download><Icon name="download" />{t("Download")}<span className="sr-only"> {i.title}</span></a>
+              ) : i.url ? (
+                <a className="btn sm" href={i.url} target="_blank" rel="noopener noreferrer"><Icon name="external" />{t("View certificate")}<span className="sr-only"> {i.title} ({t("opens in a new tab")})</span></a>
               ) : (
                 <span className="badge outline"><Icon name="none" />{t("Certificate not added yet")}</span>
               )}
